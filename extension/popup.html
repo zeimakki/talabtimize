@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Talabat Price Comparison</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+    <div id="auth-section" class="hidden">
+      <div class="header">
+        <h1>Talabat Price Comparison</h1>
+        <p class="subtitle">Compare prices across stores</p>
+      </div>
+
+      <div id="login-form" class="auth-form">
+        <h2>Sign In</h2>
+        <input type="email" id="login-email" placeholder="Email" />
+        <input type="password" id="login-password" placeholder="Password" />
+        <button id="login-btn" class="btn-primary">Sign In</button>
+        <p class="auth-switch">
+          Don't have an account? <a href="#" id="show-signup">Sign up</a>
+        </p>
+      </div>
+
+      <div id="signup-form" class="auth-form hidden">
+        <h2>Create Account</h2>
+        <input type="email" id="signup-email" placeholder="Email" />
+        <input type="password" id="signup-password" placeholder="Password" />
+        <button id="signup-btn" class="btn-primary">Sign Up</button>
+        <p class="auth-switch">
+          Already have an account? <a href="#" id="show-login">Sign in</a>
+        </p>
+      </div>
+
+      <div id="auth-error" class="error-message hidden"></div>
+    </div>
+
+    <div id="main-section" class="hidden">
+      <div class="header">
+        <h1>Talabat Price Comparison</h1>
+        <button id="logout-btn" class="btn-text">Sign Out</button>
+      </div>
+
+      <div class="main-content">
+        <div class="section">
+          <div class="section-header">
+            <h3>Your Shopping Lists</h3>
+            <button id="new-list-btn" class="btn-small">+ New List</button>
+          </div>
+          <div id="lists-container"></div>
+        </div>
+
+        <div id="list-detail" class="section hidden">
+          <div class="section-header">
+            <h3 id="list-name"></h3>
+            <button id="back-to-lists" class="btn-text">← Back</button>
+          </div>
+
+          <div class="add-item-form">
+            <input type="text" id="item-name" placeholder="Product name (e.g., tomatoes)" />
+            <div class="input-group">
+              <input type="number" id="item-quantity" placeholder="Qty" step="0.01" />
+              <select id="item-unit">
+                <option value="kg">kg</option>
+                <option value="g">g</option>
+                <option value="pieces">pieces</option>
+                <option value="liters">liters</option>
+                <option value="ml">ml</option>
+              </select>
+            </div>
+            <select id="item-preference">
+              <option value="cheapest">Cheapest</option>
+              <option value="organic">Organic</option>
+              <option value="local">Local</option>
+              <option value="country_specific">From Specific Country</option>
+            </select>
+            <input type="text" id="item-preference-detail" placeholder="Country name" class="hidden" />
+            <button id="add-item-btn" class="btn-primary">Add Item</button>
+          </div>
+
+          <div id="items-container"></div>
+
+          <div class="section">
+            <h4>Capture Prices</h4>
+            <p class="info-text">Navigate to a Talabat store page and capture product prices for this list.</p>
+
+            <div id="current-store-info" class="store-info hidden">
+              <p><strong>Current Store:</strong> <span id="store-name"></span></p>
+              <p><strong>Captured:</strong> <span id="capture-count">0</span> products</p>
+            </div>
+
+            <button id="start-capture-btn" class="btn-primary">Start Capture Mode</button>
+            <button id="stop-capture-btn" class="btn-secondary hidden">Stop & Save</button>
+          </div>
+
+          <div class="section">
+            <h4>Compare Prices</h4>
+            <p class="info-text">Compare this list across different stores you've captured.</p>
+
+            <label>Select Stores (up to 5):</label>
+            <div id="stores-checklist"></div>
+
+            <button id="run-comparison-btn" class="btn-primary">Compare Prices</button>
+
+            <div id="comparison-results" class="hidden">
+              <div id="results-summary"></div>
+              <div id="results-detail"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="supabase.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+const SUPABASE_URL = 'https://jpdylnwtmqkntmdjkjba.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpwZHlsbnd0bXFrbnRtZGpramJhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjEwMzgzODQsImV4cCI6MjA3NjYxNDM4NH0.djTD9Y-gMUgB0lS6gK7-wOPQtBq12BLeL8ktLMqJPjI';
